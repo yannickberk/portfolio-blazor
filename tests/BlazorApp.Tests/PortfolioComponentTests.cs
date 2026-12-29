@@ -13,7 +13,7 @@ namespace BlazorApp.Tests;
 /// Tests for the Portfolio component following XUnit best practices.
 /// Uses constructor for test setup and focuses on single behaviors per test.
 /// </summary>
-public class PortfolioComponentTests : TestContext
+public class PortfolioComponentTests : BunitContext
 {
     private readonly IProjectService _mockProjectService;
     private readonly IHeroImageService _mockHeroImageService;
@@ -59,7 +59,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns((HeroImage?)null);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("No projects available"));
@@ -80,7 +80,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(sampleHero);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test Project 1"));
@@ -109,7 +109,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(hero);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert - Test scenario: {scenario}
         if (projectCount == 0)
@@ -140,7 +140,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns((HeroImage?)null);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert - Handling {errorType}
         cut.WaitForState(() => cut.Markup.Contains("Loading..."), TimeSpan.FromSeconds(5));
@@ -160,7 +160,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(hero);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test Project 1"));
@@ -181,7 +181,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(hero);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test Project 1"));
@@ -201,7 +201,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(hero);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test Project 1"));
@@ -221,7 +221,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns((HeroImage?)null);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test Project 1"));
@@ -245,7 +245,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(hero);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Project Without URL"));
@@ -270,7 +270,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(hero);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Project With URL"));
@@ -292,7 +292,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(hero);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test Project 1"));
@@ -319,7 +319,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(hero);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test Project"));
@@ -340,7 +340,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(hero);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
 
         // Assert
         if (projects.Count == 0)
@@ -380,7 +380,7 @@ public class PortfolioComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(heroTaskCompletionSource.Task);
 
         // Act
-        var cut = RenderComponent<Portfolio>();
+        var cut = Render<Portfolio>();
         
         // Complete both tasks simultaneously
         projectsTaskCompletionSource.SetResult(projects);

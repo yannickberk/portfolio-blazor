@@ -4,7 +4,7 @@ using BlazorApp.Shared;
 
 namespace BlazorApp.Tests;
 
-public class HeaderComponentTests : TestContext
+public class HeaderComponentTests : BunitContext
 {
     public HeaderComponentTests()
     {
@@ -15,7 +15,7 @@ public class HeaderComponentTests : TestContext
     public void RendersAllNavigationLinks()
     {
         // Act
-        var cut = RenderComponent<Header>();
+        var cut = Render<Header>();
 
         // Assert
         var links = cut.FindAll("a.nav-link");
@@ -34,7 +34,7 @@ public class HeaderComponentTests : TestContext
     [Fact]
     public void HomeLinkIsActiveByDefault()
     {
-        var cut = RenderComponent<Header>();
+        var cut = Render<Header>();
         var homeLink = cut.Find("a.nav-link[href='#home']");
         Assert.Contains("active", homeLink.ClassList);
     }
@@ -42,7 +42,7 @@ public class HeaderComponentTests : TestContext
     [Fact]
     public async Task UpdateVisibleSectionsSetsActiveLink()
     {
-        var cut = RenderComponent<Header>();
+        var cut = Render<Header>();
         // Simulate JSInvokable call to set "portfolio" as active
         await cut.Instance.UpdateVisibleSections(["portfolio"]);
         cut.Render();
@@ -58,7 +58,7 @@ public class HeaderComponentTests : TestContext
     [Fact]
     public async Task MultipleSectionsActive()
     {
-        var cut = RenderComponent<Header>();
+        var cut = Render<Header>();
         await cut.Instance.UpdateVisibleSections(["about", "portfolio"]);
         cut.Render();
 
@@ -74,7 +74,7 @@ public class HeaderComponentTests : TestContext
     [Fact]
     public void DisposeCleansUpDotNetObjectReference()
     {
-        var cut = RenderComponent<Header>();
+        var cut = Render<Header>();
         // Should not throw
         var exception = Record.Exception(cut.Instance.Dispose);
         Assert.Null(exception);
