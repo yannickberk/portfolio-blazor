@@ -34,7 +34,7 @@ The project currently has a dependency on a **release candidate (RC)** version o
 - `tests/BlazorApp.Tests/BlazorApp.Tests.csproj`
 
 ## Expected Outcome
-All NuGet packages should use stable, production-ready versions aligned with the project's .NET 9.0 target framework.
+All NuGet packages should use stable, production-ready versions aligned with the project's .NET 11 target framework.
 
 ---
 
