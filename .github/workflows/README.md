@@ -21,7 +21,7 @@ This directory contains the CI/CD workflows for the portfolio Blazor application
 
 **Requirements**:
 - Node.js 18+ for Sass compilation
-- .NET 9.0 SDK
+- .NET 11 SDK
 - `ENV_CLEANUP_TOKEN` secret for environment deletion (see setup below)
 
 ### 2. `cleanup-orphaned-pr-previews.yml`

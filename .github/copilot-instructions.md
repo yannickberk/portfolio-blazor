@@ -45,7 +45,7 @@
 - Dev containers supported for Codespaces (see `.devcontainer/`).
 
 ## Setup & Prerequisites
-- **Required:** .NET 9.0 SDK
+- **Required:** .NET 11 SDK
 - **Required:** Node.js 18+ (for Sass compilation)
 - **Optional:** Docker/Dev Containers for Codespaces
 - Install npm dependencies before building: `cd src/BlazorApp && npm install`
