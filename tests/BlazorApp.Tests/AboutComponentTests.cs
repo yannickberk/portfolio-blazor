@@ -8,7 +8,7 @@ using BlazorApp.Services;
 
 namespace BlazorApp.Tests;
 
-public class AboutComponentTests : TestContext
+public class AboutComponentTests : BunitContext
 {
     private readonly IAboutMeService _mockAboutMeService;
     private readonly IHeroImageService _mockHeroImageService;
@@ -49,7 +49,7 @@ public class AboutComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns((HeroImage?)null);
 
         // Act
-        var cut = RenderComponent<About>();
+        var cut = Render<About>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Loading..."));
@@ -66,7 +66,7 @@ public class AboutComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns((HeroImage?)null);
 
         // Act
-        var cut = RenderComponent<About>();
+        var cut = Render<About>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test description"));
@@ -90,7 +90,7 @@ public class AboutComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(hero);
 
         // Act
-        var cut = RenderComponent<About>();
+        var cut = Render<About>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("src=\"hero.jpg\""));
@@ -118,7 +118,7 @@ public class AboutComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns((HeroImage?)null);
 
         // Act
-        var cut = RenderComponent<About>();
+        var cut = Render<About>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test description"));
@@ -148,7 +148,7 @@ public class AboutComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns((HeroImage?)null);
 
         // Act
-        var cut = RenderComponent<About>();
+        var cut = Render<About>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Loading..."));
@@ -169,7 +169,7 @@ public class AboutComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(hero);
 
         // Act
-        var cut = RenderComponent<About>();
+        var cut = Render<About>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test description"));
@@ -195,7 +195,7 @@ public class AboutComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns((HeroImage?)null);
 
         // Act
-        var cut = RenderComponent<About>();
+        var cut = Render<About>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test description"));
@@ -214,7 +214,7 @@ public class AboutComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns((HeroImage?)null);
 
         // Act
-        var cut = RenderComponent<About>();
+        var cut = Render<About>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Test description"));

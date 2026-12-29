@@ -14,7 +14,7 @@ namespace BlazorApp.Tests;
 /// Demonstrates proper test organization, naming conventions, and data-driven testing.
 /// </summary>
 [Collection(nameof(BlazorTestCollection))]
-public class HomeComponentTests : TestContext
+public class HomeComponentTests : BunitContext
 {
     private readonly ISitePropertiesService _mockSitePropertiesService;
     private readonly IHeroImageService _mockHeroImageService;
@@ -53,7 +53,7 @@ public class HomeComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns((HeroImage?)null);
 
         // Act
-        var cut = RenderComponent<Home>();
+        var cut = Render<Home>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Loading..."));
@@ -74,7 +74,7 @@ public class HomeComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(heroImage);
 
         // Act
-        var cut = RenderComponent<Home>();
+        var cut = Render<Home>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains(siteProperties.Title));
@@ -105,7 +105,7 @@ public class HomeComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(heroImage);
 
         // Act
-        var cut = RenderComponent<Home>();
+        var cut = Render<Home>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains(title));
@@ -126,7 +126,7 @@ public class HomeComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(heroImage);
 
         // Act
-        var cut = RenderComponent<Home>();
+        var cut = Render<Home>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains(siteProperties.Title));
@@ -151,7 +151,7 @@ public class HomeComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(heroImage);
 
         // Act
-        var cut = RenderComponent<Home>();
+        var cut = Render<Home>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains(siteProperties.Title));
@@ -176,7 +176,7 @@ public class HomeComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns((HeroImage?)null);
 
         // Act
-        var cut = RenderComponent<Home>();
+        var cut = Render<Home>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains("Loading..."));
@@ -193,7 +193,7 @@ public class HomeComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(CreateSampleHeroImage());
 
         // Act
-        var cut = RenderComponent<Home>();
+        var cut = Render<Home>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains(siteProperties.Title));
@@ -220,7 +220,7 @@ public class HomeComponentTests : TestContext
         _mockHeroImageService.GetHeroAsync(Arg.Any<Func<HeroImage, bool>>()).Returns(heroImage);
 
         // Act
-        var cut = RenderComponent<Home>();
+        var cut = Render<Home>();
 
         // Assert
         cut.WaitForState(() => cut.Markup.Contains(siteProperties.Title));

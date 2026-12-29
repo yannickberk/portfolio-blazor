@@ -12,7 +12,7 @@ namespace BlazorApp.Tests;
 /// <summary>
 /// Tests for the Footer component to ensure proper rendering and data handling.
 /// </summary>
-public class FooterComponentTests : TestContext
+public class FooterComponentTests : BunitContext
 {
     private static SiteProperties SampleProperties => new()
     {
@@ -67,7 +67,7 @@ public class FooterComponentTests : TestContext
         ConfigureServices(null, null);
 
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
 
         // Assert
         cut.MarkupMatches(@"
@@ -86,7 +86,7 @@ public class FooterComponentTests : TestContext
         ConfigureServices(SampleProperties, SampleIcons);
 
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
         await cut.InvokeAsync(() => Task.CompletedTask);
 
         // Assert
@@ -116,7 +116,7 @@ public class FooterComponentTests : TestContext
         ConfigureServices(props, SampleIcons);
 
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
         await cut.InvokeAsync(() => Task.CompletedTask);
 
         // Assert
@@ -134,7 +134,7 @@ public class FooterComponentTests : TestContext
         ConfigureServices(SampleProperties, null);
 
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
         await cut.InvokeAsync(() => Task.CompletedTask);
 
         // Assert
@@ -149,7 +149,7 @@ public class FooterComponentTests : TestContext
         ConfigureServices(null, SampleIcons);
 
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
         await cut.InvokeAsync(() => Task.CompletedTask);
 
         // Assert
@@ -182,7 +182,7 @@ public class FooterComponentTests : TestContext
         ConfigureServices(properties, SampleIcons);
 
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
         await cut.InvokeAsync(() => Task.CompletedTask);
 
         // Assert
@@ -204,7 +204,7 @@ public class FooterComponentTests : TestContext
         ConfigureServices(SampleProperties, SampleIcons);
 
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
         await cut.InvokeAsync(() => Task.CompletedTask);
 
         // Assert
@@ -223,7 +223,7 @@ public class FooterComponentTests : TestContext
         ConfigureServices(SampleProperties, SampleIcons);
 
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
         await cut.InvokeAsync(() => Task.CompletedTask);
 
         // Assert
@@ -250,7 +250,7 @@ public class FooterComponentTests : TestContext
         Services.AddSingleton(logger);
 
         // Act
-        var cut = RenderComponent<Footer>();
+        var cut = Render<Footer>();
         await cut.InvokeAsync(() => Task.CompletedTask);
 
         // Assert
